@@ -108,7 +108,7 @@ Document Search
 ---------------
 
 OTOBO uses Elasticsearch for its document search functionality.
-For a good introduction into the concepts, installation and usage of Elasticsearch, please follow the `Getting Started guide <https://www.elastic.co/docs/solutions/search/get-started>`__.
+For a good introduction into the concepts, installation and usage of Elasticsearch, please follow the `Search with Elasticsearch <https://www.elastic.co/docs/solutions/search>`__ guide.
 
 
 Heap Size

@@ -25,6 +25,7 @@ It provides detailed instructions and guidance for installing, configuring, and 
    customer-interface-ci
    installing-perl-modules
    performance-tuning
+   how-tos/index
    history
 
 

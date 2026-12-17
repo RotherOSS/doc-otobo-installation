@@ -4858,8 +4858,8 @@ msgid "Document Search"
 msgstr "Dokumentensuche"
 
 #: ../content/performance-tuning.rst:110
-msgid "OTOBO uses Elasticsearch for its document search functionality. For a good introduction into the concepts, installation and usage of Elasticsearch, please follow the `Getting Started guide <https://www.elastic.co/docs/solutions/search/get-started>`__."
-msgstr "OTOBO nutzt Elasticsearch für die Dokumentensuche. Eine gute Einführung in die Konzeption, Installation und Nutzung von Elasticsearch bietet der `Getting Started Guide <https://www.elastic.co/docs/solutions/search/get-started>`__."
+msgid "OTOBO uses Elasticsearch for its document search functionality. For a good introduction into the concepts, installation and usage of Elasticsearch, please follow the `Search with Elasticsearch <https://www.elastic.co/docs/solutions/search>`__ guide."
+msgstr "OTOBO nutzt Elasticsearch für die Dokumentensuche. Eine gute Einführung in die Konzeption, Installation und Nutzung von Elasticsearch bietet die Anleitung `Search with Elasticsearch <https://www.elastic.co/docs/solutions/search>`__."
 
 #: ../content/performance-tuning.rst:115
 msgid "Heap Size"
@@ -6559,3 +6559,119 @@ msgstr "Schritt 9: (Optional) Redis-Caching deaktivieren"
 
 #~ msgid "Microsoft Internet Explorer 11"
 #~ msgstr "Microsoft Internet Explorer 11"
+
+#: ../content/how-tos/custom-ca.rst:2
+msgid "Use an Internal Certificate Authority with Docker"
+msgstr "Interne Zertifizierungsstelle mit Docker verwenden"
+
+#: ../content/how-tos/custom-ca.rst:4
+msgid "OTOBO connects to other servers over TLS. Examples are mail servers, LDAP directories, web services and OpenID Connect providers. Some of these servers may use certificates of an internal certificate authority (CA). OTOBO rejects these connections by default: the OTOBO Docker image only trusts public CAs."
+msgstr "OTOBO verbindet sich über TLS mit anderen Servern. Beispiele sind Mailserver, LDAP-Verzeichnisse, Webservices und OpenID-Connect-Anbieter. Einige dieser Server verwenden möglicherweise Zertifikate einer internen Zertifizierungsstelle (CA). OTOBO lehnt diese Verbindungen standardmäßig ab: Das OTOBO Docker Image vertraut nur öffentlichen CAs."
+
+#: ../content/how-tos/custom-ca.rst:10
+msgid "The file ``docker-compose/otobo-override-custom-ca.yml`` solves this. It mounts the trust anchor of the Docker host into the containers *web* and *daemon*. OTOBO then trusts every CA that the host trusts."
+msgstr "Die Datei ``docker-compose/otobo-override-custom-ca.yml`` löst dieses Problem. Sie bindet den Vertrauensanker des Docker-Hosts in die Container *web* und *daemon* ein. OTOBO vertraut dann jeder CA, der auch der Host vertraut."
+
+#: ../content/how-tos/custom-ca.rst:17
+msgid "Page Contents"
+msgstr "Seiteninhalt"
+
+#: ../content/how-tos/custom-ca.rst:20
+msgid "Prerequisites"
+msgstr "Voraussetzungen"
+
+#: ../content/how-tos/custom-ca.rst:22
+msgid "OTOBO runs with Docker, see :doc:`../installation/installation-docker`."
+msgstr "OTOBO läuft mit Docker, siehe :doc:`../installation/installation-docker`."
+
+#: ../content/how-tos/custom-ca.rst:23
+msgid "You have the root certificate of your internal CA in PEM format."
+msgstr "Sie haben das Stammzertifikat Ihrer internen CA im PEM-Format."
+
+#: ../content/how-tos/custom-ca.rst:24
+msgid "You have root access to the Docker host."
+msgstr "Sie haben Root-Zugriff auf den Docker-Host."
+
+#: ../content/how-tos/custom-ca.rst:28
+msgid "Add the CA to the Trust Anchor of the Host"
+msgstr "CA zum Vertrauensanker des Hosts hinzufügen"
+
+#: ../content/how-tos/custom-ca.rst:30
+msgid "To add the CA on Ubuntu or Debian:"
+msgstr "So fügen Sie die CA unter Ubuntu oder Debian hinzu:"
+
+#: ../content/how-tos/custom-ca.rst:32
+msgid "Copy the root certificate to the directory for local CAs. The file name must end with ``.crt``."
+msgstr "Kopieren Sie das Stammzertifikat in das Verzeichnis für lokale CAs. Der Dateiname muss auf ``.crt`` enden."
+
+#: ../content/how-tos/custom-ca.rst:39
+msgid "Update the trust anchor."
+msgstr "Aktualisieren Sie den Vertrauensanker."
+
+#: ../content/how-tos/custom-ca.rst:45
+msgid "The command adds the CA to ``/etc/ssl/certs/ca-certificates.crt``."
+msgstr "Der Befehl fügt die CA zu ``/etc/ssl/certs/ca-certificates.crt`` hinzu."
+
+#: ../content/how-tos/custom-ca.rst:49
+msgid "`Install a root CA certificate in the trust store <https://ubuntu.com/server/docs/how-to/security/install-a-root-ca-certificate-in-the-trust-store/>`__ in the Ubuntu Server documentation."
+msgstr "`Install a root CA certificate in the trust store <https://ubuntu.com/server/docs/how-to/security/install-a-root-ca-certificate-in-the-trust-store/>`__ in der Dokumentation von Ubuntu Server."
+
+#: ../content/how-tos/custom-ca.rst:50
+msgid "`Red Hat Enterprise Linux 10 documentation <https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/>`__, search for *Using shared system certificates*."
+msgstr "`Dokumentation von Red Hat Enterprise Linux 10 <https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/>`__, suchen Sie nach *Using shared system certificates*."
+
+#: ../content/how-tos/custom-ca.rst:54
+msgid "Activate the Override File"
+msgstr "Override-Datei aktivieren"
+
+#: ../content/how-tos/custom-ca.rst:56
+msgid "To mount the trust anchor into the containers:"
+msgstr "So binden Sie den Vertrauensanker in die Container ein:"
+
+#: ../content/how-tos/custom-ca.rst:58
+msgid "Change to the directory of your OTOBO Docker installation."
+msgstr "Wechseln Sie in das Verzeichnis Ihrer OTOBO Docker Installation."
+
+#: ../content/how-tos/custom-ca.rst:64
+msgid "Open the file ``.env``."
+msgstr "Öffnen Sie die Datei ``.env``."
+
+#: ../content/how-tos/custom-ca.rst:66
+msgid "Append ``:docker-compose/otobo-override-custom-ca.yml`` to ``COMPOSE_FILE``."
+msgstr "Hängen Sie ``:docker-compose/otobo-override-custom-ca.yml`` an ``COMPOSE_FILE`` an."
+
+#: ../content/how-tos/custom-ca.rst:72
+msgid "If the trust anchor is not ``/etc/ssl/certs/ca-certificates.crt``, set ``OTOBO_CUSTOM_TRUST_ANCHOR`` to its path."
+msgstr "Wenn der Vertrauensanker nicht ``/etc/ssl/certs/ca-certificates.crt`` ist, setzen Sie ``OTOBO_CUSTOM_TRUST_ANCHOR`` auf seinen Pfad."
+
+#: ../content/how-tos/custom-ca.rst:76
+msgid "On Red Hat Enterprise Linux, the trust anchor is ``/etc/pki/tls/certs/ca-bundle.crt``. Add the following line:"
+msgstr "Unter Red Hat Enterprise Linux ist der Vertrauensanker ``/etc/pki/tls/certs/ca-bundle.crt``. Fügen Sie die folgende Zeile hinzu:"
+
+#: ../content/how-tos/custom-ca.rst:83
+msgid "Recreate the containers."
+msgstr "Erstellen Sie die Container neu."
+
+#: ../content/how-tos/custom-ca.rst:91
+msgid "The containers keep the version of the trust anchor that was present when they started. After every change of the trust anchor on the host, restart the containers with ``docker compose restart web daemon``."
+msgstr "Die Container behalten die Version des Vertrauensankers, die beim Start vorhanden war. Starten Sie die Container nach jeder Änderung des Vertrauensankers auf dem Host mit ``docker compose restart web daemon`` neu."
+
+#: ../content/how-tos/custom-ca.rst:96
+msgid "Check the Connection"
+msgstr "Verbindung prüfen"
+
+#: ../content/how-tos/custom-ca.rst:98
+msgid "To check that OTOBO trusts the internal CA, connect from the *web* container to a server that uses a certificate of this CA. Replace ``<HOST>`` and ``<PORT>``, for example with ``ldap.example.com`` and ``636``."
+msgstr "Um zu prüfen, ob OTOBO der internen CA vertraut, verbinden Sie sich aus dem Container *web* mit einem Server, der ein Zertifikat dieser CA verwendet. Ersetzen Sie ``<HOST>`` und ``<PORT>``, zum Beispiel durch ``ldap.example.com`` und ``636``."
+
+#: ../content/how-tos/custom-ca.rst:105
+msgid "The command prints ``OK`` if the certificate is trusted. Otherwise it prints the TLS error, for example ``certificate verify failed``."
+msgstr "Der Befehl gibt ``OK`` aus, wenn das Zertifikat vertrauenswürdig ist. Andernfalls gibt er den TLS-Fehler aus, zum Beispiel ``certificate verify failed``."
+
+#: ../content/how-tos/index.rst:2
+msgid "How-Tos"
+msgstr "Anleitungen"
+
+#: ../content/how-tos/index.rst:4
+msgid "The how-tos give step-by-step instructions for common configurations."
+msgstr "Die Anleitungen beschreiben Schritt für Schritt häufige Konfigurationen."
